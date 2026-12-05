@@ -84,6 +84,43 @@
   .page.active {
     display: block;
   }
+  
+  label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e2e9;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    background: white;
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .action-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #414b72;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
 </style>
 
 </head>
@@ -125,7 +162,29 @@
   </div>
 </section>
 
+
 <section id="replace" class="page">
+  <div class="card">
+    <h2>Найти замену</h2>
+    <p>Если вы не можете выйти на дежурство, создайте запрос.</p>
+
+    <label for="duty-date">Дата дежурства</label>
+    <input type="date" id="duty-date">
+
+    <label for="duty-reason">Комментарий (необязательно)</label>
+    <textarea id="duty-reason" placeholder="Например, не смогу выйти по личным обстоятельствам"></textarea>
+
+    <button class="action-button" id="create-request">
+      Опубликовать запрос
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Открытые запросы</h2>
+    <p>Здесь будут отображаться запросы коллег, которым нужна замена.</p>
+  </div>
+</section>
+
   <div class="card">
     <h2>Найти замену</h2>
     <p>Здесь можно будет запросить замену или откликнуться на запрос коллеги.</p>
