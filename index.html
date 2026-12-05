@@ -54,6 +54,29 @@
     margin-top: 0;
     font-size: 20px;
   }
+  
+  .navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .nav-button {
+    padding: 13px 8px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #55596b;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .nav-button.active {
+    background: #414b72;
+    color: white;
+  }
+
 
 </style>
 
@@ -61,6 +84,13 @@
 <body>
 
   <div class="container">
+    
+    <div class="navigation">
+      <button class="nav-button active">Главная</button>
+      <button class="nav-button">Мои дежурства</button>
+      <button class="nav-button">Найти замену</button>
+      <button class="nav-button">График</button>
+    </div>
 
     <h1>График дежурств</h1>
 
