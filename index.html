@@ -77,7 +77,13 @@
     color: white;
   }
 
+  .page {
+    display: none;
+  }
 
+  .page.active {
+    display: block;
+  }
 </style>
 
 </head>
@@ -85,17 +91,20 @@
 
   <div class="container">
     
-    <div class="navigation">
-      <button class="nav-button active">Главная</button>
-      <button class="nav-button">Мои дежурства</button>
-      <button class="nav-button">Найти замену</button>
-      <button class="nav-button">График</button>
-    </div>
+    
+<div class="navigation">
+  <button class="nav-button active" data-page="home">Главная</button>
+  <button class="nav-button" data-page="my-duties">Мои дежурства</button>
+  <button class="nav-button" data-page="replace">Найти замену</button>
+  <button class="nav-button" data-page="schedule">График</button>
+</div>
+
 
     <h1>График дежурств</h1>
 
     <p>Здесь можно посмотреть расписание и найти замену.</p>
-
+    
+<section id="home" class="page active">
     <div class="card">
 
       <h2>Эта неделя</h2>
@@ -107,6 +116,28 @@
         <span>Сотрудник 1</span>
 
       </div>
+      </section>
+
+<section id="my-duties" class="page">
+  <div class="card">
+    <h2>Мои дежурства</h2>
+    <p>Здесь будут отображаться ваши дежурства.</p>
+  </div>
+</section>
+
+<section id="replace" class="page">
+  <div class="card">
+    <h2>Найти замену</h2>
+    <p>Здесь можно будет запросить замену или откликнуться на запрос коллеги.</p>
+  </div>
+</section>
+
+<section id="schedule" class="page">
+  <div class="card">
+    <h2>Общий график</h2>
+    <p>Здесь будет расписание всех сотрудников.</p>
+  </div>
+</section>
 
       <div class="person">
 
@@ -117,4 +148,31 @@
     </div>
 
   </div>
+  
+<script>
+  const buttons = document.querySelectorAll(".nav-button");
+  const pages = document.querySelectorAll(".page");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+
+      const pageId = button.dataset.page;
+
+      buttons.forEach(item => {
+        item.classList.remove("active");
+      });
+
+      pages.forEach(page => {
+        page.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      document.getElementById(pageId).classList.add("active");
+
+    });
+  });
+</script>
+
+</body> 
 </html>
