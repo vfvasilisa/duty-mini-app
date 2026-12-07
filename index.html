@@ -378,32 +378,74 @@
 
     <!-- Найти замену -->
 
-    <section id="replace" class="page">
+    
+<section id="replace" class="page">
 
-      <div class="card">
-        <h2>Найти замену</h2>
-        <p>Создайте запрос, если не можете выйти на дежурство.</p>
+  <header>
+    <h1>Найти замену</h1>
+    <p>Пригласи коллег, которые смогут тебя заменить</p>
+  </header>
 
-        <label for="duty-date">Дата дежурства</label>
-        <input type="date" id="duty-date">
+  <div class="card">
 
-        <label for="duty-reason">Комментарий (необязательно)</label>
-        <textarea id="duty-reason"
-          placeholder="Например, не смогу выйти по личным обстоятельствам"></textarea>
+    <h2>Новое приглашение</h2>
 
-        <button class="action-button" id="create-request">
-          Опубликовать запрос
-        </button>
-      </div>
+    <label for="duty-date">Дата дежурства</label>
+    <input type="date" id="duty-date">
 
-      <div class="card">
-        <h2>Открытые запросы</h2>
-        <div class="empty-state">
-          Здесь будут отображаться запросы коллег, которым нужна замена.
-        </div>
-      </div>
+    <div class="section-label">
+      Кого пригласить?
+    </div>
 
-    </section>
+    <p class="form-hint">
+      Можно выбрать нескольких сотрудников. Тот, кто первым согласится, получит замену.
+    </p>
+
+    <label class="employee-option">
+      <input type="checkbox" name="employee" value="2">
+      <div class="avatar">М</div>
+      <span>Маша</span>
+    </label>
+
+    <label class="employee-option">
+      <input type="checkbox" name="employee" value="3">
+      <div class="avatar">О</div>
+      <span>Оля</span>
+    </label>
+
+    <label class="employee-option">
+      <input type="checkbox" name="employee" value="4">
+      <div class="avatar">А</div>
+      <span>Аня</span>
+    </label>
+
+    <p class="form-hint">
+      Демонстрационные данные. Позже здесь автоматически появятся только свободные сотрудники.
+    </p>
+
+    <label for="duty-reason">Комментарий (необязательно)</label>
+
+    <textarea
+      id="duty-reason"
+      placeholder="Например, не смогу выйти по личным обстоятельствам">
+    </textarea>
+
+    <button class="action-button" id="create-request">
+      Отправить приглашения
+    </button>
+
+  </div>
+
+  <div class="card">
+    <h2>Открытые запросы</h2>
+
+    <div class="empty-state">
+      Здесь будут отображаться запросы коллег, которым нужна замена.
+    </div>
+  </div>
+
+</section>
+
 
     <!-- Общий график -->
 
