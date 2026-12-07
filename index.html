@@ -13,7 +13,7 @@
 
     body {
       margin: 0;
-      padding: 24px 18px;
+      padding: 24px 18px 110px;
       font-family: Arial, sans-serif;
       background: #f8f8fb;
       color: #343447;
@@ -46,32 +46,49 @@
       margin: 0;
     }
 
-    .navigation {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 6px;
-      background: #efeff5;
-      border-radius: 14px;
-    }
+   
+.navigation {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #eeeeF4;
+  box-shadow: 0 -3px 15px rgba(50,50,80,0.05);
+  z-index: 100;
+}
 
-    .nav-button {
-      padding: 12px 6px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: #77778b;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+.nav-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 2px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #9291a3;
+  font-size: 11px;
+  cursor: pointer;
+}
 
-    .nav-button.active {
-      background: white;
-      color: #6861a5;
-      font-weight: 600;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
+.nav-button.active {
+  background: #eeedfa;
+  color: #7069aa;
+  font-weight: 600;
+}
+
+.nav-icon {
+  font-size: 23px;
+  line-height: 1;
+}
 
     .page {
       display: none;
@@ -206,12 +223,6 @@
 
   <div class="container">
 
-    <nav class="navigation">
-      <button class="nav-button active" data-page="home">Главная</button>
-      <button class="nav-button" data-page="my-duties">Мои дежурства</button>
-      <button class="nav-button" data-page="replace">Найти замену</button>
-      <button class="nav-button" data-page="schedule">График</button>
-    </nav>
 
     <header>
       <h1>График дежурств</h1>
@@ -300,6 +311,28 @@
         </div>
       </div>
     </section>
+
+<nav class="navigation">
+  <button class="nav-button active" data-page="home">
+    <span class="nav-icon">⌂</span>
+    <span>Главная</span>
+  </button>
+
+  <button class="nav-button" data-page="my-duties">
+    <span class="nav-icon">▦</span>
+    <span>Мои</span>
+  </button>
+
+  <button class="nav-button" data-page="replace">
+    <span class="nav-icon">⇄</span>
+    <span>Замена</span>
+  </button>
+
+  <button class="nav-button" data-page="schedule">
+    <span class="nav-icon">☷</span>
+    <span>График</span>
+  </button>
+</nav>
 
   </div>
 
