@@ -6,232 +6,326 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>График дежурств</title>
 
-<style>
-  * {
-    box-sizing: border-box;
-  }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  body {
-    margin: 0;
-    padding: 24px 18px;
-    font-family: Arial, sans-serif;
-    background: #f5f6fa;
-    color: #25283b;
-  }
+    body {
+      margin: 0;
+      padding: 24px 18px;
+      font-family: Arial, sans-serif;
+      background: #f8f8fb;
+      color: #343447;
+    }
 
-  h1 {
-    font-size: 26px;
-    margin-bottom: 8px;
-  }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
 
-  p {
-    color: #777b8c;
-    font-size: 15px;
-  }
+    header {
+      margin: 28px 0 24px;
+    }
 
-  .container {
-    max-width: 500px;
-    margin: 0 auto;
-  }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
 
-  .card {
-    background: white;
-    padding: 20px;
-    border-radius: 16px;
-    margin-top: 24px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-  }
-  
-  .person {
-    padding: 14px;
-    margin-top: 10px;
-    background: #f5f6fa;
-    border-radius: 10px;
-    font-size: 16px;
-  }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 14px;
+    }
 
-  .card h2 {
-    margin-top: 0;
-    font-size: 20px;
-  }
-  
-  .navigation {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 24px;
-  }
+    p {
+      color: #858597;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
 
-  .nav-button {
-    padding: 13px 8px;
-    border: none;
-    border-radius: 12px;
-    background: white;
-    color: #55596b;
-    font-size: 14px;
-    cursor: pointer;
-  }
+    .navigation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      background: #efeff5;
+      border-radius: 14px;
+    }
 
-  .nav-button.active {
-    background: #414b72;
-    color: white;
-  }
+    .nav-button {
+      padding: 12px 6px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #77778b;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
 
-  .page {
-    display: none;
-  }
+    .nav-button.active {
+      background: white;
+      color: #6861a5;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
 
-  .page.active {
-    display: block;
-  }
-  
-  label {
-    display: block;
-    margin-top: 18px;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: bold;
-  }
+    .page {
+      display: none;
+    }
 
-  input,
-  textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #e0e2e9;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    background: white;
-  }
+    .page.active {
+      display: block;
+    }
 
-  textarea {
-    min-height: 90px;
-    resize: vertical;
-  }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #eeeeF4;
+      box-shadow: 0 3px 12px rgba(50,50,80,0.03);
+    }
 
-  .action-button {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: #414b72;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-  }
+    .week-card {
+      background: #eeedfa;
+      border: none;
+    }
 
-</style>
+    .week-label {
+      color: #7770ac;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
 
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #dcd9f3;
+      color: #69629e;
+      font-weight: 600;
+    }
+
+    .person-name {
+      font-weight: 600;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #e4f2e8;
+      color: #588568;
+      font-size: 11px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #e6e6ef;
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      background: #fcfcfe;
+      color: #343447;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .action-button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 11px;
+      background: #aaa4d8;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-button:active {
+      opacity: 0.8;
+    }
+
+    .empty-state {
+      padding: 20px;
+      text-align: center;
+      background: #f7f7fb;
+      border-radius: 12px;
+      color: #89899b;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <div class="container">
-    
-    
-<div class="navigation">
-  <button class="nav-button active" data-page="home">Главная</button>
-  <button class="nav-button" data-page="my-duties">Мои дежурства</button>
-  <button class="nav-button" data-page="replace">Найти замену</button>
-  <button class="nav-button" data-page="schedule">График</button>
-</div>
 
+    <nav class="navigation">
+      <button class="nav-button active" data-page="home">Главная</button>
+      <button class="nav-button" data-page="my-duties">Мои дежурства</button>
+      <button class="nav-button" data-page="replace">Найти замену</button>
+      <button class="nav-button" data-page="schedule">График</button>
+    </nav>
 
-    <h1>График дежурств</h1>
+    <header>
+      <h1>График дежурств</h1>
+      <p>Управление дежурствами и заменами</p>
+    </header>
 
-    <p>Здесь можно посмотреть расписание и найти замену.</p>
-    
-<section id="home" class="page active">
-    <div class="card">
+    <!-- Главная -->
 
-      <h2>Эта неделя</h2>
+    <section id="home" class="page active">
 
-      <p>Дежурные сотрудники:</p>
+      <div class="card week-card">
+        <div class="week-label">ТЕКУЩАЯ НЕДЕЛЯ</div>
+        <h2>7 — 13 декабря</h2>
 
-      <div class="person">
+        <div class="person">
+          <div class="avatar">О</div>
+          <div>
+            <div class="person-name">Оля</div>
+            <span class="status">Основное дежурство</span>
+          </div>
+        </div>
 
-        <span>Сотрудник 1</span>
-
-      </div>
-      </section>
-
-<section id="my-duties" class="page">
-  <div class="card">
-    <h2>Мои дежурства</h2>
-    <p>Здесь будут отображаться ваши дежурства.</p>
-  </div>
-</section>
-
-
-<section id="replace" class="page">
-  <div class="card">
-    <h2>Найти замену</h2>
-    <p>Если вы не можете выйти на дежурство, создайте запрос.</p>
-
-    <label for="duty-date">Дата дежурства</label>
-    <input type="date" id="duty-date">
-
-    <label for="duty-reason">Комментарий (необязательно)</label>
-    <textarea id="duty-reason" placeholder="Например, не смогу выйти по личным обстоятельствам"></textarea>
-
-    <button class="action-button" id="create-request">
-      Опубликовать запрос
-    </button>
-  </div>
-
-  <div class="card">
-    <h2>Открытые запросы</h2>
-    <p>Здесь будут отображаться запросы коллег, которым нужна замена.</p>
-  </div>
-</section>
-
-  <div class="card">
-    <h2>Найти замену</h2>
-    <p>Здесь можно будет запросить замену или откликнуться на запрос коллеги.</p>
-  </div>
-</section>
-
-<section id="schedule" class="page">
-  <div class="card">
-    <h2>Общий график</h2>
-    <p>Здесь будет расписание всех сотрудников.</p>
-  </div>
-</section>
-
-      <div class="person">
-
-        <span>Сотрудник 2</span>
-
+        <div class="person">
+          <div class="avatar">А</div>
+          <div>
+            <div class="person-name">Аня</div>
+            <span class="status">Основное дежурство</span>
+          </div>
+        </div>
       </div>
 
-    </div>
+      <div class="card">
+        <h2>Ближайшие события</h2>
+        <p>Здесь будут отображаться предстоящие дежурства и запросы на замену.</p>
+      </div>
+
+    </section>
+
+    <!-- Мои дежурства -->
+
+    <section id="my-duties" class="page">
+      <div class="card">
+        <h2>Мои дежурства</h2>
+        <div class="empty-state">
+          Здесь будут отображаться ваши дежурства и информация о заменах.
+        </div>
+      </div>
+    </section>
+
+    <!-- Найти замену -->
+
+    <section id="replace" class="page">
+
+      <div class="card">
+        <h2>Найти замену</h2>
+        <p>Создайте запрос, если не можете выйти на дежурство.</p>
+
+        <label for="duty-date">Дата дежурства</label>
+        <input type="date" id="duty-date">
+
+        <label for="duty-reason">Комментарий (необязательно)</label>
+        <textarea id="duty-reason"
+          placeholder="Например, не смогу выйти по личным обстоятельствам"></textarea>
+
+        <button class="action-button" id="create-request">
+          Опубликовать запрос
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>Открытые запросы</h2>
+        <div class="empty-state">
+          Здесь будут отображаться запросы коллег, которым нужна замена.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Общий график -->
+
+    <section id="schedule" class="page">
+      <div class="card">
+        <h2>Общий график</h2>
+        <div class="empty-state">
+          Здесь будет расписание всех сотрудников.
+        </div>
+      </div>
+    </section>
 
   </div>
-  
-<script>
-  const buttons = document.querySelectorAll(".nav-button");
-  const pages = document.querySelectorAll(".page");
 
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
+  <script>
+    const buttons = document.querySelectorAll(".nav-button");
+    const pages = document.querySelectorAll(".page");
 
-      const pageId = button.dataset.page;
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const pageId = button.dataset.page;
 
-      buttons.forEach(item => {
-        item.classList.remove("active");
+        buttons.forEach(item => {
+          item.classList.remove("active");
+        });
+
+        pages.forEach(page => {
+          page.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        document.getElementById(pageId).classList.add("active");
       });
-
-      pages.forEach(page => {
-        page.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      document.getElementById(pageId).classList.add("active");
-
     });
-  });
-</script>
+  </script>
 
-</body> 
+</body>
 </html>
+
+
