@@ -543,6 +543,26 @@
     });
   </script>
   <script>
+    const testBlock = document.getElementById('telegram-test');
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      const tg = window.Telegram.WebApp;
+
+      tg.ready();
+      tg.expand();
+
+      testBlock.textContent =
+        'SDK подключён: да' +
+        '\nПлатформа: ' + tg.platform +
+        '\ninitData получен: ' + Boolean(tg.initData) +
+        '\nДлина initData: ' + (tg.initData ? tg.initData.length : 0);
+
+      testBlock.style.whiteSpace = 'pre-line';
+    } else {
+      testBlock.textContent = 'Telegram SDK не найден';
+    }
+  </script>
+  <script>
     const tg = window.Telegram.WebApp;
 
     tg.ready();
