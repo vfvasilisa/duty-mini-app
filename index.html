@@ -534,7 +534,17 @@
       });
     });
   </script>
+  <script>
+    const tg = window.Telegram.WebApp;
 
+    tg.ready();
+    tg.expand();
+
+    const authData = tg.initData;
+
+    console.log('Telegram platform:', tg.platform);
+    console.log('Telegram initData received:', Boolean(authData));
+  </script>
 </body>
 </html>
 
